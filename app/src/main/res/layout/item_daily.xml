@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingVertical="@dimen/spacing_sm">
+
+    <TextView
+        android:id="@+id/text_day"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        tools:text="Tuesday" />
+
+    <ImageView
+        android:id="@+id/image_weather"
+        android:layout_width="@dimen/icon_small"
+        android:layout_height="@dimen/icon_small"
+        android:layout_marginHorizontal="@dimen/spacing_md"
+        android:contentDescription="Weather icon"
+        tools:src="@drawable/ic_weather_placeholder" />
+
+    <TextView
+        android:id="@+id/text_precipitation"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/rainy"
+        android:textSize="14sp"
+        android:gravity="center"
+        tools:text="30%" />
+
+    <TextView
+        android:id="@+id/text_low"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary"
+        android:textSize="16sp"
+        android:gravity="end"
+        tools:text="15°" />
+
+    <View
+        android:id="@+id/temp_bar"
+        android:layout_width="60dp"
+        android:layout_height="4dp"
+        android:layout_marginHorizontal="@dimen/spacing_sm"
+        android:background="@drawable/bg_hourly_item" />
+
+    <TextView
+        android:id="@+id/text_high"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        tools:text="25°" />
+
+</LinearLayout>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors - Sky gradient -->
+    <color name="primary">#4A90D9</color>
+    <color name="primary_variant">#2E5C8A</color>
+    <color name="primary_dark">#1E3A5F</color>
+    
+    <!-- Secondary Colors - Sunset warmth -->
+    <color name="secondary">#FF9F43</color>
+    <color name="secondary_variant">#EE8B2F</color>
+    
+    <!-- Background Colors -->
+    <color name="background_day_start">#4A90D9</color>
+    <color name="background_day_end">#87CEEB</color>
+    <color name="background_night_start">#1A1A2E</color>
+    <color name="background_night_end">#16213E</color>
+    <color name="background_sunset_start">#FF6B6B</color>
+    <color name="background_sunset_end">#FFE66D</color>
+    
+    <!-- Card and Surface Colors -->
+    <color name="card_background">#33FFFFFF</color>
+    <color name="card_background_solid">#FFFFFF</color>
+    <color name="surface_overlay">#1AFFFFFF</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="text_dark">#1A1A2E</color>
+    <color name="text_dark_secondary">#666666</color>
+    
+    <!-- Weather Condition Colors -->
+    <color name="sunny">#FFD93D</color>
+    <color name="cloudy">#94A3B8</color>
+    <color name="rainy">#5B8DEE</color>
+    <color name="stormy">#4A4A6A</color>
+    <color name="snowy">#E8F4F8</color>
+    
+    <!-- UI Element Colors -->
+    <color name="divider">#33FFFFFF</color>
+    <color name="ripple">#33FFFFFF</color>
+    <color name="error">#FF6B6B</color>
+    <color name="success">#4CAF50</color>
+    
+    <!-- Standard Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
