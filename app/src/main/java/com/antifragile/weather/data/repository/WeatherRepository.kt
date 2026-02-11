@@ -138,26 +138,26 @@ class WeatherRepository(
         }
         
         fun getWeatherIcon(code: Int, isDay: Boolean): String {
-            val baseUrl = "https://raw.githubusercontent.com/basmilius/weather-icons/dev/production/fill/all/"
-            val iconName = when (code) {
-                0 -> if (isDay) "clear-day" else "clear-night"
-                1 -> if (isDay) "partly-cloudy-day" else "partly-cloudy-night"
-                2 -> if (isDay) "partly-cloudy-day" else "partly-cloudy-night"
-                3 -> "overcast"
-                45, 48 -> "fog"
-                51, 53, 55 -> "drizzle"
-                56, 57 -> "sleet"
-                61, 63, 65 -> "rain"
-                66, 67 -> "sleet"
-                71, 73, 75 -> "snow"
-                77 -> "snow"
-                80, 81, 82 -> "rain"
-                85, 86 -> "snow"
-                95 -> "thunderstorms"
-                96, 99 -> "thunderstorms"
-                else -> if (isDay) "clear-day" else "clear-night"
+            val dayNight = if (isDay) "d" else "n"
+            val iconId = when (code) {
+                0 -> "01$dayNight"         // Clear sky
+                1 -> "02$dayNight"         // Mainly clear
+                2 -> "03$dayNight"         // Partly cloudy
+                3 -> "04$dayNight"         // Overcast
+                45, 48 -> "50$dayNight"    // Fog
+                51, 53, 55 -> "09$dayNight" // Drizzle
+                56, 57 -> "13$dayNight"    // Freezing drizzle
+                61, 63, 65 -> "10$dayNight" // Rain
+                66, 67 -> "13$dayNight"    // Freezing rain
+                71, 73, 75 -> "13$dayNight" // Snow
+                77 -> "13$dayNight"        // Snow grains
+                80, 81, 82 -> "09$dayNight" // Rain showers
+                85, 86 -> "13$dayNight"    // Snow showers
+                95 -> "11$dayNight"        // Thunderstorm
+                96, 99 -> "11$dayNight"    // Thunderstorm with hail
+                else -> "01$dayNight"
             }
-            return "$baseUrl$iconName.svg"
+            return "https://openweathermap.org/img/wn/$iconId@2x.png"
         }
     }
 }

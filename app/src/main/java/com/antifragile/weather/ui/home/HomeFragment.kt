@@ -77,12 +77,12 @@ class HomeFragment : Fragment() {
             loadCurrentLocationWeather()
         }
         
-        // Search bar click
+        // Search bar click — go directly to Search
         binding.searchBar.setOnClickListener {
-            findNavController().navigate(R.id.action_home_to_savedCities)
+            findNavController().navigate(R.id.action_home_to_search)
         }
         
-        // Cities button
+        // Cities button — go to Saved Cities
         binding.btnCities.setOnClickListener {
             findNavController().navigate(R.id.action_home_to_savedCities)
         }
@@ -176,10 +176,18 @@ class HomeFragment : Fragment() {
         CoroutineScope(Dispatchers.Main).launch {
             val location = locationHelper.getCurrentLocation()
             if (location != null) {
+                // Reverse geocode to get actual city name
+                val cityInfo = locationHelper.getCityName(location.latitude, location.longitude)
+                val cityName = cityInfo?.first ?: "Current Location"
+                val country = cityInfo?.second
+                val admin1 = cityInfo?.third
+                
                 viewModel.loadWeatherForLocation(
                     latitude = location.latitude,
                     longitude = location.longitude,
-                    cityName = "Current Location"
+                    cityName = cityName,
+                    country = country,
+                    admin1 = admin1
                 )
             } else {
                 binding.loadingOverlay.visibility = View.GONE
