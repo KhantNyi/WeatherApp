@@ -3,6 +3,7 @@ package com.antifragile.weather
 import android.app.Application
 import com.antifragile.weather.data.db.WeatherDatabase
 import com.antifragile.weather.data.repository.WeatherRepository
+import com.google.firebase.FirebaseApp
 
 class WeatherApp : Application() {
     
@@ -11,6 +12,8 @@ class WeatherApp : Application() {
     
     override fun onCreate() {
         super.onCreate()
+        // Initialize Firebase
+        FirebaseApp.initializeApp(this)
         instance = this
     }
     

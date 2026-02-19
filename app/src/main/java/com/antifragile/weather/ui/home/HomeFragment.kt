@@ -6,14 +6,20 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.antifragile.weather.R
+import android.content.Intent
+import android.widget.PopupMenu
 import com.antifragile.weather.databinding.FragmentHomeBinding
+import com.antifragile.weather.AuthManager
+import coil.load
+import coil.transform.CircleCropTransformation
+import android.widget.Toast
+import com.antifragile.weather.LoginActivity
 import com.antifragile.weather.ui.MainActivity
 import com.antifragile.weather.util.LocationHelper
 import com.antifragile.weather.util.WeatherIconHelper
@@ -81,11 +87,47 @@ class HomeFragment : Fragment() {
         binding.searchBar.setOnClickListener {
             findNavController().navigate(R.id.action_home_to_search)
         }
+
+        // Load profile avatar from Firebase user photoURL (or placeholder) and show popup menu on click
+        val photoUrl = AuthManager.getCurrentUser()?.photoUrl
+        if (photoUrl != null) {
+            binding.profileAvatarImg.load(photoUrl) {
+                transformations(CircleCropTransformation())
+            }
+        } else {
+            binding.profileAvatarImg.setImageResource(R.drawable.ic_account_circle)
+        }
+
+        binding.profileAvatarContainer.setOnClickListener { view ->
+            val popup = PopupMenu(requireContext(), view)
+            popup.menuInflater.inflate(R.menu.menu_profile, popup.menu)
+            popup.setOnMenuItemClickListener { item ->
+                when (item.itemId) {
+                    R.id.menu_profile -> {
+                        // Open ProfileActivity
+                        val intent = Intent(requireContext(), com.antifragile.weather.ui.profile.ProfileActivity::class.java)
+                        startActivity(intent)
+                        true
+                    }
+                    R.id.menu_logout -> {
+                        AuthManager.signOut()
+                        val intent = Intent(requireContext(), LoginActivity::class.java)
+                        startActivity(intent)
+                        requireActivity().finish()
+                        true
+                    }
+                    else -> false
+                }
+            }
+            popup.show()
+        }
         
         // Cities button — go to Saved Cities
         binding.btnCities.setOnClickListener {
             findNavController().navigate(R.id.action_home_to_savedCities)
         }
+
+        // (add-city button removed)
         
         // Grant permission button
         binding.btnGrantPermission.setOnClickListener {

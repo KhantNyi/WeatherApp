@@ -37,6 +37,24 @@
                     android:orientation="horizontal"
                     android:paddingHorizontal="@dimen/spacing_md">
 
+                    <FrameLayout
+                        android:id="@+id/profile_avatar_container"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="8dp">
+
+                        <ImageView
+                            android:id="@+id/profile_avatar_img"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/ic_account_circle"
+                            android:contentDescription="Profile avatar"
+                            android:scaleType="centerCrop"
+                            android:clipToPadding="false"
+                            android:elevation="2dp" />
+
+                    </FrameLayout>
+
                     <ImageView
                         android:layout_width="24dp"
                         android:layout_height="24dp"
